@@ -295,6 +295,55 @@ export default function App() {
                 </p>
             )}
 
+            {!user && (
+                <section className="card" style={{ marginBottom: '1.25rem', maxWidth: '460px' }}>
+                    <h2>{authMode === 'login' ? 'Sign In' : 'Create Account'}</h2>
+                    <form onSubmit={handleAuthSubmit}>
+                        {authMode === 'register' && (
+                            <div className="form-row">
+                                <label>Name</label>
+                                <input
+                                    required
+                                    value={authForm.name}
+                                    onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
+                                />
+                            </div>
+                        )}
+                        <div className="form-row">
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                required
+                                value={authForm.email}
+                                onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
+                            />
+                        </div>
+                        <div className="form-row">
+                            <label>Password</label>
+                            <input
+                                type="password"
+                                required
+                                value={authForm.password}
+                                onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                            />
+                        </div>
+                        <div className="meta">
+                            <button type="submit">
+                                {authMode === 'login' ? 'Sign In' : 'Register'}
+                            </button>
+                            <button
+                                type="button"
+                                className="secondary"
+                                onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
+                            >
+                                {authMode === 'login' ? 'Need an account?' : 'Have an account?'}
+                            </button>
+                        </div>
+                        {authError && <p className="error">{authError}</p>}
+                    </form>
+                </section>
+            )}
+
             <section className="card" style={{ marginBottom: '1.25rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <h2 style={{ marginBottom: '0.5rem' }}>US Location Filter (States, Counties &amp; Cities)</h2>
@@ -526,55 +575,8 @@ export default function App() {
                 )}
             </div>
 
-            <div className="grid" style={{ marginTop: '1.25rem' }}>
-                {!user ? (
-                    <section className="card">
-                        <h2>{authMode === 'login' ? 'Sign In' : 'Create Account'}</h2>
-                        <form onSubmit={handleAuthSubmit}>
-                            {authMode === 'register' && (
-                                <div className="form-row">
-                                    <label>Name</label>
-                                    <input
-                                        required
-                                        value={authForm.name}
-                                        onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
-                                    />
-                                </div>
-                            )}
-                            <div className="form-row">
-                                <label>Email</label>
-                                <input
-                                    type="email"
-                                    required
-                                    value={authForm.email}
-                                    onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
-                                />
-                            </div>
-                            <div className="form-row">
-                                <label>Password</label>
-                                <input
-                                    type="password"
-                                    required
-                                    value={authForm.password}
-                                    onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
-                                />
-                            </div>
-                            <div className="meta">
-                                <button type="submit">
-                                    {authMode === 'login' ? 'Sign In' : 'Register'}
-                                </button>
-                                <button
-                                    type="button"
-                                    className="secondary"
-                                    onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
-                                >
-                                    {authMode === 'login' ? 'Need an account?' : 'Have an account?'}
-                                </button>
-                            </div>
-                            {authError && <p className="error">{authError}</p>}
-                        </form>
-                    </section>
-                ) : (
+            {user && (
+                <div className="grid" style={{ marginTop: '1.25rem' }}>
                     <section className="card">
                         <h2>Submit Community Report</h2>
                         <form onSubmit={handleCreateReport}>
@@ -680,8 +682,8 @@ export default function App() {
                             {reportError && <p className="error">{reportError}</p>}
                         </form>
                     </section>
-                )}
-            </div>
+                </div>
+            )}
         </div>
     );
 }
