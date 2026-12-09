@@ -295,9 +295,10 @@ export default function App() {
                 </p>
             )}
 
-            {!user && (
-                <section className="card" style={{ marginBottom: '1.25rem', maxWidth: '460px' }}>
-                    <h2>{authMode === 'login' ? 'Sign In' : 'Create Account'}</h2>
+            <div className={!user ? 'top-grid' : ''} style={user ? { marginBottom: '1.25rem' } : undefined}>
+                {!user && (
+                    <section className="card">
+                        <h2>{authMode === 'login' ? 'Sign In' : 'Create Account'}</h2>
                     <form onSubmit={handleAuthSubmit}>
                         {authMode === 'register' && (
                             <div className="form-row">
@@ -342,9 +343,9 @@ export default function App() {
                         {authError && <p className="error">{authError}</p>}
                     </form>
                 </section>
-            )}
+                )}
 
-            <section className="card" style={{ marginBottom: '1.25rem' }}>
+                <section className="card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <h2 style={{ marginBottom: '0.5rem' }}>US Location Filter (States, Counties &amp; Cities)</h2>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 500 }}>
@@ -425,7 +426,8 @@ export default function App() {
                         )}
                     </div>
                 )}
-            </section>
+                </section>
+            </div>
 
             {selectedState && (
                 <section className="card" style={{ marginBottom: '1.25rem' }}>
